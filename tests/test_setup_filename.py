@@ -14,6 +14,7 @@ class TestDefaultSetUpFile:
     """
 
     def test_no_prompt_when_file_does_not_exist(self, monkeypatch):
+        # Default: when output file does not exist, no prompt should be called and new_filename stays
         monkeypatch.setattr(os.path, "isfile", lambda _: False)
 
         prompt_called = []
@@ -29,6 +30,7 @@ class TestDefaultSetUpFile:
         assert fixer.new_filename == "output_fixed.xlsx"
 
     def test_new_filename_used_when_provided(self, monkeypatch):
+        # Default: when output exists and user provides a new name, it is used (with .xlsx added)
         call_count = [0]
 
         def fake_isfile(path):
@@ -48,6 +50,7 @@ class TestDefaultSetUpFile:
         assert fixer.new_filename == "custom_name.xlsx"
 
     def test_new_filename_keeps_xlsx_extension(self, monkeypatch):
+        # Default: when user provides a name with .xlsx already, it is kept as-is
         call_count = [0]
 
         def fake_isfile(path):
@@ -65,6 +68,7 @@ class TestDefaultSetUpFile:
         assert fixer.new_filename == "custom_name.xlsx"
 
     def test_blank_keeps_current_filename(self, monkeypatch):
+        # Default: blank input should keep the current filename (overwrite)
         monkeypatch.setattr(os.path, "isfile", lambda _: True)
 
         def fake_prompt(msg):
@@ -76,6 +80,7 @@ class TestDefaultSetUpFile:
         assert fixer.new_filename == "output_fixed.xlsx"
 
     def test_cancel_none_keeps_current_filename(self, monkeypatch):
+        # Default: None input (cancel) should keep the current filename
         monkeypatch.setattr(os.path, "isfile", lambda _: True)
 
         def fake_prompt(msg):
@@ -87,6 +92,7 @@ class TestDefaultSetUpFile:
         assert fixer.new_filename == "output_fixed.xlsx"
 
     def test_whitespace_keeps_current_filename(self, monkeypatch):
+        # Default: whitespace-only input should keep the current filename
         monkeypatch.setattr(os.path, "isfile", lambda _: True)
 
         def fake_prompt(msg):
@@ -102,6 +108,7 @@ class TestTensileSetUpFile:
     """Tests for Tensile.set_up_file filename handling (mirrors Default)."""
 
     def test_no_prompt_when_file_does_not_exist(self, monkeypatch):
+        # Tensile: when output file does not exist, no prompt should be called and new_filename stays
         monkeypatch.setattr(os.path, "isfile", lambda _: False)
 
         prompt_called = []
@@ -117,6 +124,7 @@ class TestTensileSetUpFile:
         assert fixer.new_filename == "output_fixed.xlsx"
 
     def test_new_filename_used_when_provided(self, monkeypatch):
+        # Tensile: when output exists and user provides a new name, it is used (with .xlsx added)
         call_count = [0]
 
         def fake_isfile(path):
@@ -134,6 +142,7 @@ class TestTensileSetUpFile:
         assert fixer.new_filename == "custom_name.xlsx"
 
     def test_blank_keeps_current_filename(self, monkeypatch):
+        # Tensile: blank input should keep the current filename (overwrite)
         monkeypatch.setattr(os.path, "isfile", lambda _: True)
 
         def fake_prompt(msg):
@@ -145,6 +154,7 @@ class TestTensileSetUpFile:
         assert fixer.new_filename == "output_fixed.xlsx"
 
     def test_cancel_none_keeps_current_filename(self, monkeypatch):
+        # Tensile: None input (cancel) should keep the current filename
         monkeypatch.setattr(os.path, "isfile", lambda _: True)
 
         def fake_prompt(msg):

@@ -147,6 +147,7 @@ Output = dbigui.Output
 
 
 def test_application_creates_all_frame():
+    # Application should initialise with the "All" frame registered and file_data unset
     app = Application()
     assert All in app.frames
     assert app.frames[All] is not None
@@ -155,12 +156,14 @@ def test_application_creates_all_frame():
 
 
 def test_show_frame_raises_selected_frame():
+    # Application.show_frame should raise the given frame without error
     app = Application()
     app.show_frame(All)
     app.destroy()
 
 
 def test_output_update_display_text():
+    # Output.update_display_text should write text into the disabled text widget
     app = Application()
     output = Output(app, app)
     output.update_display_text("some log text")
@@ -168,6 +171,7 @@ def test_output_update_display_text():
 
 
 def test_all_trigger_text_change_updates_output():
+    # All.trigger_text_change should forward text to the output box for display
     app = Application()
     all_frame = app.frames[All]
     all_frame.trigger_text_change("changed text")
@@ -175,6 +179,7 @@ def test_all_trigger_text_change_updates_output():
 
 
 def test_ask_user_returns_simpledialog_result(monkeypatch):
+    # All.ask_user should delegate to simpledialog.askstring and return its answer
     app = Application()
     all_frame = app.frames[All]
     monkeypatch.setattr(dbigui.simpledialog, "askstring", lambda *a, **k: "Y")
@@ -184,6 +189,7 @@ def test_ask_user_returns_simpledialog_result(monkeypatch):
 
 
 def test_fix_file_with_no_file_shows_error(monkeypatch):
+    # fix_file with no file selected should show an error messagebox and return early
     app = Application()
     all_frame = app.frames[All]
     all_frame.file_data = None
@@ -196,6 +202,7 @@ def test_fix_file_with_no_file_shows_error(monkeypatch):
 
 
 def test_fix_file_success_shows_info(monkeypatch):
+    # fix_file success path should call start_fix(gui=True) and show an info messagebox
     app = Application()
     all_frame = app.frames[All]
     mock_check = mock.MagicMock()
@@ -217,6 +224,7 @@ def test_fix_file_success_shows_info(monkeypatch):
 
 
 def test_fix_file_failure_shows_error(monkeypatch):
+    # fix_file failure path should show an error messagebox when start_fix returns False
     app = Application()
     all_frame = app.frames[All]
     mock_check = mock.MagicMock()
@@ -235,6 +243,7 @@ def test_fix_file_failure_shows_error(monkeypatch):
 
 
 def test_open_file_dialogue_sets_file_data(monkeypatch):
+    # open_file_dialogue should set file_data from the Check result returned by check_structure
     app = Application()
     all_frame = app.frames[All]
 
