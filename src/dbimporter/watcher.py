@@ -76,7 +76,7 @@ class Handler(FileSystemEventHandler):
             event_decider(event)
             
 
-def event_decider(event):
+def event_decider(event, retries=0, max_retries=3):
 
     """
         Attempts to check file when it is detected and able to be read
@@ -85,7 +85,11 @@ def event_decider(event):
         ----------
 
             event : 
-                Details of the watchdog event that has been detected 
+                Details of the watchdog event that has been detected
+            retries : int
+                Number of retry attempts already made for this event
+            max_retries : int
+                Maximum number of retry attempts before giving up
     """
 
     print("Attempting to open file...")
@@ -93,6 +97,11 @@ def event_decider(event):
     try:
         Check(filename=event.src_path, automatic_start=True)
 
-    except:
-        #check what the error should be
-        event_decider(event)
+    except Exception as e:
+        print(f"Failed to check file {event.src_path}: {e}")
+        if retries < max_retries:
+            print(f"Retrying in 5 seconds... (attempt {retries + 1}/{max_retries})")
+            time.sleep(5)
+            event_decider(event, retries + 1, max_retries)
+        else:
+            print(f"Giving up on {event.src_path} after {max_retries} attempts")
