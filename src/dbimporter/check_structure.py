@@ -360,9 +360,17 @@ class Check():
         Give results of check and ask to resolve issues
         """
 
-        attrs = (getattr(self.issues, i) for i in self.issues.__dict__)
+        # Determine if any issue was found by checking the boolean status
+        # attributes. None means "not checked / no issue", False means an issue.
+        issue_statuses = [
+            self.issues.sheet_names,
+            self.issues.sheet1_columns,
+            self.issues.units,
+            self.issues.time_monotonic,
+        ]
+        issues_found = any(v is False for v in issue_statuses)
 
-        if all(attrs) is False:
+        if issues_found:
             printer.wrap_text_star("output/output.txt generated for overview results")
             printer.wrap_text_star("See dbimporter.logger.details.log for details about report")
             if self.no_restructure==False:
@@ -376,10 +384,9 @@ class Check():
                 else:
                     pass
 
-                new_attrs = (getattr(self.issues, i) for i in self.issues.__dict__)
-
-                if all(new_attrs) is False:
-                    #if failed:
+                # Re-evaluate after attempted fix
+                new_issues_found = any(v is False for v in issue_statuses)
+                if new_issues_found:
                     printer.wrap_text_star("Could not resolve...")
                     if try_restructure.upper() == "Y":
                         print(f"See resolution attempt at {self.issues.output_type.new_filename}")
