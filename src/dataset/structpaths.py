@@ -1,14 +1,16 @@
 from enum import Enum
+from pathlib import Path
+
 from dbimporter.logger import logger
 
+_PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+
 class Jsonfile(Enum):
-    FILE1 = "jsonpath/jsonfile1.json"
-    FILE2 = "jsonpath/jsonfile2.json"
-    BADDATA = "src/formatopts/baddatatest.json"
-    TENSILEDATA = "src/formatopts/tensiledata.json"
-    CRYOTENSILE = "src/formatopts/cryo_tensile.json"
-    TEMPDATA = "src/formatopts/temp_data.json"
-    HIGHTEMPTENSILE = "src/formatopts/hightemp_tensile.json"
+    BADDATA = _PACKAGE_ROOT / "formatopts" / "baddatatest.json"
+    TENSILEDATA = _PACKAGE_ROOT / "formatopts" / "tensiledata.json"
+    CRYOTENSILE = _PACKAGE_ROOT / "formatopts" / "cryo_tensile.json"
+    TEMPDATA = _PACKAGE_ROOT / "formatopts" / "temp_data.json"
+    HIGHTEMPTENSILE = _PACKAGE_ROOT / "formatopts" / "hightemp_tensile.json"
 
 
 def set_json(file_type):
@@ -16,12 +18,6 @@ def set_json(file_type):
     if file_type == None:
         logger.warning(f"file structure not set, defaulting to option baddata")
         filename = Jsonfile.BADDATA.value
-    elif file_type == "one":
-        logger.info(f"file structure type set to one")
-        filename = Jsonfile.FILE1.value
-    elif file_type == "two":
-        logger.info(f"file structure type set to two")
-        filename = Jsonfile.FILE2.value
     elif file_type == "baddata":
         logger.info(f"file structure type set to baddata")
         filename = Jsonfile.BADDATA.value

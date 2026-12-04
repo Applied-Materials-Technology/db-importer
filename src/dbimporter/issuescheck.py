@@ -380,7 +380,7 @@ def fix_file(filename: Path,
     try:
         with open(issuesfile) as myissues:
             issues_json = json.load(myissues)
-    except:
+    except (OSError, json.JSONDecodeError):
         logger.error(f"Json file {filename} could not be opened")
         issues_json = None
 

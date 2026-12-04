@@ -129,7 +129,7 @@ class Check():
         try:
             with open(filename) as file:
                 json_data = json.load(file)
-        except:
+        except (OSError, json.JSONDecodeError):
             logger.error(f"Json file {filename} could not be opened")
             json_data = None
             
@@ -232,6 +232,8 @@ class Check():
         """
 
         try:
+            if self.expected_json is None:
+                raise KeyError("expected_json is None")
             if self.expected_json["true_col"] == ["true"]:
                 columnlist = list(sheet_data.columns.values)
             else:
