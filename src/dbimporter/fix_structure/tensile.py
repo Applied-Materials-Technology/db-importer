@@ -111,6 +111,9 @@ class Tensile():
         units = {}
 
         for i in headers:
+            if not isinstance(i, str):
+                units[i] = None
+                continue
             try:
                 start = i.index("(")+1
                 end = i.index(")")
